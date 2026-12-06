@@ -130,10 +130,16 @@ def get_psf_filename(psf_file):
 # in_args() {{{2
 def expand_args(signals, args, allow_diff=True):
     # special case args that contain -, they are considered differential signals
-    # they should not include glob chars (*, ?)
+    # they should not include glob chars (*, ?, [])
     selected = set(a for a in args if '-' in a) if allow_diff else set()
     for arg in args:
-        selected.update(fnmatch.filter(signals, arg))
+        if arg in signals:
+            # matches a signal, so it not a glob string
+            # this case is important because some array names have brackets,
+            # which confuses the glob matching
+            selected.add(arg)
+        else:
+            selected.update(fnmatch.filter(signals, arg))
     return sorted(selected)
 
 

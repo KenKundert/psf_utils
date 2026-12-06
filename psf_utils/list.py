@@ -112,3 +112,5 @@ def list_signals():
             display(columns(signals))
     except Error as e:
         e.terminate()
+    except KeyboardInterrupt:
+        pass

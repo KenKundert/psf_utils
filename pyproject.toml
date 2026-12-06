@@ -8,11 +8,11 @@ authors = [
     {name = "Ken Kundert"},
     {email = "psf_utils@nurdletech.com"}
 ]
+license = "GPL-3.0-or-later"
 classifiers = [
         'Development Status :: 5 - Production/Stable',
         'Intended Audience :: Developers',
         'Intended Audience :: Science/Research',
-        'License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)',
         'Natural Language :: English',
         'Operating System :: POSIX :: Linux',
         'Programming Language :: Python :: 3',
